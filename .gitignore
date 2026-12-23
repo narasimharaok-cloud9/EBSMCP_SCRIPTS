@@ -1,0 +1,4 @@
+config.json
+audit.log
+approvals/
+__pycache__/

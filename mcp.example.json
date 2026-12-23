@@ -1,0 +1,103 @@
+{
+  "mcpServers": {
+    "ebs-dba-01-locks-runaway": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-dba-mcp/01_locks_runaway_requests.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}"
+      }
+    },
+    "ebs-dba-02-close-eta": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-dba-mcp/02_close_eta.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}"
+      }
+    },
+    "ebs-dba-03-compare-closes": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-dba-mcp/03_compare_closes.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}"
+      }
+    },
+    "ebs-dba-04-patching-readiness": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-dba-mcp/04_patching_readiness.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}"
+      }
+    },
+    "ebs-dba-05-change-freeze": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-dba-mcp/05_change_freeze.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}"
+      }
+    },
+    "ebs-dba-06-output-failures": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-dba-mcp/06_output_failures.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}"
+      }
+    },
+    "ebs-dba-07-managers-workflow": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-dba-mcp/07_managers_workflow.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}"
+      }
+    },
+    "ebs-dba-08-clone-check": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-dba-mcp/08_clone_check.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}"
+      }
+    },
+    "ebs-dba-09-submit-request": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-dba-mcp/09_submit_request.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}"
+      }
+    }
+  }
+}
