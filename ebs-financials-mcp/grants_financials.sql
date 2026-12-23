@@ -1,0 +1,51 @@
+-- Creates the read-only account for the EBS Financials MCP scripts.
+-- It is separate from the DBA account (XXMCP_RO) so that DBA scripts cannot read financial data.
+-- Review it, then run it on non-production first. SQL*Plus prompts for the passwords.
+SET DEFINE ON VERIFY OFF
+WHENEVER SQLERROR EXIT FAILURE
+ACCEPT tns       CHAR PROMPT 'TNS alias of the EBS database (the EBS PDB): '
+ACCEPT mcp_pwd   CHAR PROMPT 'Password for the new XXMCP_FIN_RO account: ' HIDE
+ACCEPT apps_pwd  CHAR PROMPT 'APPS password: ' HIDE
+
+PROMPT == 1. As a DBA with SYSDBA
+CONNECT sys@&tns AS SYSDBA
+CREATE USER xxmcp_fin_ro IDENTIFIED BY "&mcp_pwd";
+GRANT CREATE SESSION TO xxmcp_fin_ro;
+GRANT SELECT ON sys.v_$database TO xxmcp_fin_ro;
+
+PROMPT == 2. As APPS. R12.2 grants go through AD_ZD.GRANT_PRIVS to avoid invalidating objects
+CONNECT apps/"&apps_pwd"@&tns
+BEGIN
+  -- Needed to set the EBS user, responsibility and operating unit access
+  ad_zd.grant_privs('EXECUTE', 'FND_GLOBAL', 'XXMCP_FIN_RO');
+  ad_zd.grant_privs('EXECUTE', 'FND_PROFILE', 'XXMCP_FIN_RO');
+  ad_zd.grant_privs('EXECUTE', 'MO_GLOBAL', 'XXMCP_FIN_RO');
+  FOR o IN (SELECT column_value AS name FROM TABLE(sys.odcivarchar2list(
+    'AP_CHECKS_ALL', 'AP_EXPENSE_REPORT_HEADERS_ALL', 'AP_HOLDS_ALL',
+    'AP_INVOICES_ALL', 'AP_INVOICE_DISTRIBUTIONS_ALL', 'AP_SUPPLIERS',
+    'AR_ADJUSTMENTS_ALL', 'AR_CASH_RECEIPTS_ALL', 'AR_CASH_RECEIPT_HISTORY_ALL',
+    'AR_DEFERRED_LINES_ALL', 'AR_PAYMENT_SCHEDULES_ALL', 'AR_RECEIVABLE_APPLICATIONS_ALL',
+    'CE_BANK_ACCOUNTS', 'CE_BANK_ACCT_USES_ALL', 'CE_HEADER_INTERFACE_ERRORS',
+    'CE_LINE_INTERFACE_ERRORS', 'CE_STATEMENT_HEADERS', 'CE_STATEMENT_LINES',
+    'FA_ADDITIONS_VL', 'FA_BOOKS', 'FA_BOOK_CONTROLS',
+    'FA_DEPRN_PERIODS', 'FA_MASS_ADDITIONS', 'FINANCIALS_SYSTEM_PARAMS_ALL',
+    'FND_RESPONSIBILITY', 'FND_USER', 'FND_USER_RESP_GROUPS',
+    'FUN_TRX_BATCHES', 'FUN_TRX_HEADERS', 'GL_ACCESS_SETS',
+    'GL_ACCESS_SET_LEDGERS', 'GL_BALANCES', 'GL_CODE_COMBINATIONS_KFV',
+    'GL_DAILY_CONVERSION_TYPES', 'GL_DAILY_RATES', 'GL_JE_BATCHES',
+    'GL_JE_HEADERS', 'GL_JE_LINES', 'GL_LEDGERS',
+    'GL_PERIOD_STATUSES', 'GL_SUSPENSE_ACCOUNTS', 'HR_OPERATING_UNITS',
+    'HZ_CUST_ACCOUNTS', 'HZ_PARTIES', 'MO_GLOB_ORG_ACCESS_TMP',
+    'PO_HEADERS_ALL', 'PO_LINES_ALL', 'PO_LINE_LOCATIONS_ALL',
+    'PO_RELEASES_ALL', 'RA_CUSTOMER_TRX_ALL', 'RA_CUSTOMER_TRX_LINES_ALL',
+    'RA_CUST_TRX_LINE_GL_DIST_ALL', 'RA_CUST_TRX_TYPES_ALL', 'RA_INTERFACE_ERRORS_ALL',
+    'RA_INTERFACE_LINES_ALL', 'RCV_TRANSACTIONS', 'XLA_AE_HEADERS',
+    'XLA_AE_LINES', 'XLA_EVENTS', 'XLA_TRANSACTION_ENTITIES_UPG',
+    'ZX_LINES')))
+  LOOP
+    ad_zd.grant_privs('SELECT', o.name, 'XXMCP_FIN_RO');
+  END LOOP;
+END;
+/
+PROMPT Done. Next: python check_setup.py
+EXIT

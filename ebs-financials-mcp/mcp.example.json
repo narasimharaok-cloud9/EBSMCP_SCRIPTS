@@ -1,0 +1,134 @@
+{
+  "mcpServers": {
+    "ebs-fin-10-ap-cutoff": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-financials-mcp/10_ap_cutoff.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_FIN_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_FIN_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_AP}"
+      }
+    },
+    "ebs-fin-11-expense-reports": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-financials-mcp/11_expense_reports.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_FIN_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_FIN_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_AP}"
+      }
+    },
+    "ebs-fin-12-ar-open-items": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-financials-mcp/12_ar_open_items.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_FIN_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_FIN_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_AR}"
+      }
+    },
+    "ebs-fin-13-autoinvoice-revenue": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-financials-mcp/13_autoinvoice_revenue.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_FIN_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_FIN_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_AR}"
+      }
+    },
+    "ebs-fin-14-bank-reconciliation": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-financials-mcp/14_bank_reconciliation.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_FIN_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_FIN_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_CM}"
+      }
+    },
+    "ebs-fin-15-gl-journals-suspense": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-financials-mcp/15_gl_journals_suspense.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_FIN_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_FIN_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_GL}"
+      }
+    },
+    "ebs-fin-16-revaluation-translation": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-financials-mcp/16_revaluation_translation.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_FIN_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_FIN_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_GL}"
+      }
+    },
+    "ebs-fin-17-intercompany": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-financials-mcp/17_intercompany.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_FIN_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_FIN_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_GL}"
+      }
+    },
+    "ebs-fin-18-fixed-assets": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-financials-mcp/18_fixed_assets.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_FIN_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_FIN_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_FA}"
+      }
+    },
+    "ebs-fin-19-tax": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-financials-mcp/19_tax.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_FIN_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_FIN_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_TAX}"
+      }
+    }
+  }
+}
