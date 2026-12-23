@@ -1,0 +1,134 @@
+{
+  "mcpServers": {
+    "ebs-scm-20-inventory": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-supply-chain-mcp/20_inventory.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_SCM_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_SCM_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_INV}"
+      }
+    },
+    "ebs-scm-21-warehouse": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-supply-chain-mcp/21_warehouse.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_SCM_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_SCM_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_WMS}"
+      }
+    },
+    "ebs-scm-22-po-accruals-changes": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-supply-chain-mcp/22_po_accruals_changes.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_SCM_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_SCM_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_PO}"
+      }
+    },
+    "ebs-scm-23-po-receiving": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-supply-chain-mcp/23_po_receiving.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_SCM_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_SCM_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_PO}"
+      }
+    },
+    "ebs-scm-24-order-shipping": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-supply-chain-mcp/24_order_shipping.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_SCM_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_SCM_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_OM}"
+      }
+    },
+    "ebs-scm-25-interorg-shipments": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-supply-chain-mcp/25_interorg_shipments.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_SCM_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_SCM_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_INV}"
+      }
+    },
+    "ebs-scm-26-costing": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-supply-chain-mcp/26_costing.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_SCM_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_SCM_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_COST}"
+      }
+    },
+    "ebs-scm-27-wip-opm": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-supply-chain-mcp/27_wip_opm.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_SCM_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_SCM_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_WIP}"
+      }
+    },
+    "ebs-scm-28-projects": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-supply-chain-mcp/28_projects.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_SCM_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_SCM_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_PA}"
+      }
+    },
+    "ebs-scm-29-supply-planning": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-supply-chain-mcp/29_supply_planning.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_SCM_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_SCM_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_PLAN}"
+      }
+    }
+  }
+}
