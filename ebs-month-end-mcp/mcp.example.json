@@ -1,0 +1,70 @@
+{
+  "mcpServers": {
+    "ebs-close-35-close-readiness": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-month-end-mcp/35_close_readiness.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_CLOSE_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_CLOSE_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_CLOSE}"
+      }
+    },
+    "ebs-close-36-close-sequence": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-month-end-mcp/36_close_sequence.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_CLOSE_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_CLOSE_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_CLOSE}"
+      }
+    },
+    "ebs-close-37-subledger-reconciliation": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-month-end-mcp/37_subledger_reconciliation.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_CLOSE_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_CLOSE_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_CLOSE}"
+      }
+    },
+    "ebs-close-38-accruals-reversals": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-month-end-mcp/38_accruals_reversals.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_CLOSE_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_CLOSE_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_CLOSE}",
+        "EBS_JOURNAL_SOURCE": "${EBS_JOURNAL_SOURCE}"
+      }
+    },
+    "ebs-close-39-exchange-rates": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-month-end-mcp/39_exchange_rates.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_CLOSE_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_CLOSE_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_CLOSE}"
+      }
+    }
+  }
+}

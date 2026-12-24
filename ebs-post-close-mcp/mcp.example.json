@@ -1,0 +1,43 @@
+{
+  "mcpServers": {
+    "ebs-post-44-late-entries": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-post-close-mcp/44_late_entries.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_POST_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_POST_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_POST_CLOSE}"
+      }
+    },
+    "ebs-post-45-flux-commentary": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-post-close-mcp/45_flux_commentary.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_POST_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_POST_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_POST_CLOSE}"
+      }
+    },
+    "ebs-post-46-close-review": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-post-close-mcp/46_close_review.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_POST_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_POST_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_POST_CLOSE}"
+      }
+    }
+  }
+}

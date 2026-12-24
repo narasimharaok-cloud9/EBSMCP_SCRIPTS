@@ -1,0 +1,69 @@
+{
+  "mcpServers": {
+    "ebs-trace-30-procure-to-pay": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-tracing-mcp/30_procure_to_pay.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_TRACE_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_TRACE_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_P2P}"
+      }
+    },
+    "ebs-trace-31-order-to-cash": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-tracing-mcp/31_order_to_cash.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_TRACE_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_TRACE_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_O2C}"
+      }
+    },
+    "ebs-trace-32-gl-drill-back": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-tracing-mcp/32_gl_drill_back.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_TRACE_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_TRACE_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_GL}"
+      }
+    },
+    "ebs-trace-33-stuck-approvals": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-tracing-mcp/33_stuck_approvals.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_TRACE_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_TRACE_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_APPROVALS}"
+      }
+    },
+    "ebs-trace-34-stuck-transactions": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-tracing-mcp/34_stuck_transactions.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_TRACE_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_TRACE_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_STUCK}"
+      }
+    }
+  }
+}

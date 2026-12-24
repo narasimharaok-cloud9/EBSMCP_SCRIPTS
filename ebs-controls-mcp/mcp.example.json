@@ -1,0 +1,56 @@
+{
+  "mcpServers": {
+    "ebs-audit-47-duplicate-bank-changes": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-controls-mcp/47_duplicate_bank_changes.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_AUDIT_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_AUDIT_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_AUDIT}"
+      }
+    },
+    "ebs-audit-48-split-pos-dormant-suppliers": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-controls-mcp/48_split_pos_dormant_suppliers.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_AUDIT_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_AUDIT_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_AUDIT}"
+      }
+    },
+    "ebs-audit-49-journal-red-flags": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-controls-mcp/49_journal_red_flags.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_AUDIT_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_AUDIT_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_AUDIT}"
+      }
+    },
+    "ebs-audit-50-access-setup-review": {
+      "command": "python",
+      "args": [
+        "/path/to/ebs-controls-mcp/50_access_setup_review.py"
+      ],
+      "env": {
+        "EBS_DB_USER": "${EBS_AUDIT_DB_USER}",
+        "EBS_DB_PASSWORD": "${EBS_AUDIT_DB_PASSWORD}",
+        "EBS_DB_DSN": "${EBS_DB_DSN}",
+        "EBS_APP_USER": "${EBS_APP_USER}",
+        "EBS_RESPONSIBILITY_KEY": "${EBS_RESP_AUDIT}"
+      }
+    }
+  }
+}
